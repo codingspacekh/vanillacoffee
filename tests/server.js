@@ -12,7 +12,7 @@ const spaFallback = process.env.SPA_FALLBACK != "false";
 const types = {
     ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
     ".json": "application/json", ".webmanifest": "application/manifest+json",
-    ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg",
+    ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".jpg": "image/jpeg",
 };
 
 createServer(async (req, res) => {

@@ -15,7 +15,6 @@ export default class ProductItem extends HTMLElement {
         const name = localized(product);
         const url = `/product-${product.id}`;
         this.dataset.productId = product.id;
-        this.querySelector("h4").textContent = name;
         this.querySelector("p.price").textContent = formatPrice(product.price);
         this.querySelector("img").src = `/data/images/${product.image}`;
 
@@ -26,18 +25,15 @@ export default class ProductItem extends HTMLElement {
         heart.textContent = favourite ? "♥" : "♡";
 
         // A real href, so the card can be opened in a new tab
+        this.querySelector("h4").textContent = name;
         const link = this.querySelector("a");
         link.href = url;
         link.addEventListener("click", event => {
             event.preventDefault();
-            if (event.target.closest("button.favourite")) {
-                toggleFavourite(product.id);
-            } else if (event.target.closest("button.add")) {
-                addToCart(product.id);
-            } else {
-                app.router.go(url);
-            }
-        })
+            app.router.go(url);
+        });
+        heart.addEventListener("click", () => toggleFavourite(product.id));
+        this.querySelector("button.add").addEventListener("click", () => addToCart(product.id));
     }
 }
 

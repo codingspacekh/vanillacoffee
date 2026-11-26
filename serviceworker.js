@@ -1,6 +1,6 @@
 // Bump the version whenever the precache list changes; old caches are
 // deleted when the new worker activates.
-const CACHE = "coffeemasters-v10";
+const CACHE = "coffeemasters-v11";
 
 const PRECACHE = [
     "/",
@@ -11,7 +11,7 @@ const PRECACHE = [
     "/data/menu.json",
     ...["blackamericano", "blacktea", "cappuccino", "coldbrew", "croissant", "flatwhite",
         "frappuccino", "greentea", "icedcoffee", "macchiato", "muffin"]
-        .map(name => `/data/images/${name}.png`),
+        .map(name => `/data/images/${name}.webp`),
     ...["CartItem", "ConfirmationPage", "DetailsPage", "FavouritesPage", "MenuPage", "OrderPage", "OrdersPage",
         "ProductItem", "ToastMessage"]
         .map(name => `/components/${name}.js`),

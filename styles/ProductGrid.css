@@ -34,6 +34,9 @@ product-item {
 
 /* Card: photo on top, details below, actions in a row at the bottom */
 article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     height: 100%;
     overflow: hidden;
     background-color: var(--surface);
@@ -47,12 +50,26 @@ article:hover {
     transform: translateY(-3px);
 }
 
+/* The name's link covers the whole card, so a click anywhere opens it;
+   the buttons sit above that cover */
 article a {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
     color: inherit;
     text-decoration: none;
+}
+
+article a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+article a:focus-visible {
+    outline: none;
+}
+
+article:has(a:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
 }
 
 article img {
@@ -94,6 +111,8 @@ h4 {
     margin-top: auto;
     padding-top: 10px;
     border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
 }
 
 /* Round icon buttons, like the card actions elsewhere */

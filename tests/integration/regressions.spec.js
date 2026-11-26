@@ -218,3 +218,51 @@ test("double-clicking Reorder adds the order once", async ({ page }) => {
     await expect(page).toHaveURL("/order");
     await expect(badge(page)).toHaveText("1");
 });
+
+test("nothing stray is printed in the head", async ({ page }) => {
+    await page.goto("/");
+    const text = await page.evaluate(() => [...document.head.childNodes]
+        .filter(node => node.nodeType == Node.TEXT_NODE)
+        .map(node => node.textContent.trim())
+        .join(""));
+    expect(text).toBe("");
+    await expect(page.locator("head script[src='/app.js']")).toHaveCount(1);
+    await expect(page.locator("head link[rel=manifest]")).toHaveCount(1);
+});
+
+test("card buttons are not inside the card's link", async ({ page }) => {
+    await page.goto("/");
+    const first = menu(page).locator("product-item").first();
+    await expect(first.locator("a button")).toHaveCount(0);
+
+    await first.getByRole("button", { name: "Add" }).click();
+    await expect(badge(page)).toHaveText("1");
+    await expect(page).toHaveURL("/");
+
+    // A click on the photo still opens the product
+    await first.click({ position: { x: 20, y: 20 } });
+    await expect(page).toHaveURL("/product-11");
+});
+
+test("10% off $10.05 is $1.01", async ({ page }) => {
+    await page.goto("/");
+    const discount = await page.evaluate(async () => {
+        const { promoDiscount } = await import("/services/Promo.js");
+        return promoDiscount("WELCOME10", 10.05);
+    });
+    expect(discount).toBe(1.01);
+});
+
+test("Vercel sends app routes to index.html but not files", async () => {
+    const { readFile } = await import("node:fs/promises");
+    const config = JSON.parse(await readFile(new URL("../../vercel.json", import.meta.url), "utf8"));
+    const [rewrite] = config.rewrites;
+    expect(rewrite.destination).toBe("/index.html");
+    const pattern = new RegExp(`^${rewrite.source}$`);
+    for (const route of ["/", "/order", "/orders", "/favourites", "/order/confirmed", "/product-12"]) {
+        expect(pattern.test(route), route).toBe(true);
+    }
+    for (const file of ["/app.js", "/data/menu.json", "/data/images/cappuccino.webp", "/serviceworker.js"]) {
+        expect(pattern.test(file), file).toBe(false);
+    }
+});
