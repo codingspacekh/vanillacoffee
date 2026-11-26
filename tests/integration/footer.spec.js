@@ -5,7 +5,7 @@ const footer = page => page.getByRole("contentinfo");
 test("footer shows the logo, the current year and the rights notice", async ({ page }) => {
     await page.goto("/");
     const year = new Date().getFullYear();
-    await expect(footer(page)).toContainText(`© ${year} Coffee Masters. All rights reserved.`);
+    await expect(footer(page)).toContainText(`© ${year} HomeCoffee. All rights reserved.`);
     const logoWidth = await footer(page).locator("img").evaluate(img =>
         img.complete ? img.naturalWidth : new Promise(r => img.onload = () => r(img.naturalWidth)));
     expect(logoWidth).toBeGreaterThan(0);
